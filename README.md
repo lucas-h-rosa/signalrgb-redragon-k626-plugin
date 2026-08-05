@@ -52,7 +52,6 @@ O **signalrgb-redragon-k626-plugin** é um plugin de dispositivo para o [SignalR
 - [Imagem do Dispositivo](#-imagem-do-dispositivo)
 - [Validação Local](#-validação-local)
 - [Limitações conhecidas](#-limitações-conhecidas)
-- [Boas práticas do repositório](#-boas-práticas-do-repositório)
 - [Avisos](#-avisos)
 - [Autor](#-autor)
 - [Licença](#-licença)
@@ -176,16 +175,6 @@ Após instalar o arquivo, reinicie o SignalRGB e confirme:
 - Mapeamento físico validado apenas para o **Redragon Ashe RGB K626-KB-B PT-BROWN ABNT2** - outras variantes/layouts do K626 podem ter LEDs em posições diferentes.
 - Sem documentação oficial do protocolo Sinowealth: o cabeçalho do relatório HID e os índices de LED foram descobertos por observação/engenharia reversa do tráfego USB, não por especificação pública.
 - Funciona apenas com o SignalRGB rodando no Windows.
-
----
-
-## 🔐 Boas Práticas do Repositório
-
-- Manter `README.md`, `README.en.md` e `LICENSE` sempre atualizados.
-- Não publicar arquivos com credenciais, tokens ou dados sensíveis.
-- Usar branches e pull requests para alterações relevantes.
-- Habilitar Dependabot alerts, secret scanning, proteção de push e code scanning no GitHub quando o repositório estiver publicado.
-- Usar Git LFS caso imagens ou assets grandes passem a fazer parte do histórico do projeto.
 
 ---
 

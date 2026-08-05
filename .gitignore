@@ -3,8 +3,3 @@
 Thumbs.db
 .vscode/
 .idea/
-
-# Instaladores/binarios que nao fazem parte do plugin (ex.: ferramentas
-# usadas para capturar o trafego USB durante o desenvolvimento do mapeamento)
-*.exe
-*.msi

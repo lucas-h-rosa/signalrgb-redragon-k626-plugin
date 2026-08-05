@@ -52,7 +52,6 @@
 - [Device Image](#-device-image)
 - [Local Validation](#-local-validation)
 - [Known Limitations](#-known-limitations)
-- [Repository Best Practices](#-repository-best-practices)
 - [Disclaimer](#-disclaimer)
 - [Author](#-author)
 - [License](#-license)
@@ -176,16 +175,6 @@ After installing the file, restart SignalRGB and confirm:
 - The physical mapping is only validated for the **Redragon Ashe RGB K626-KB-B PT-BROWN ABNT2** - other K626 variants/layouts may have LEDs in different positions.
 - No official Sinowealth protocol documentation: the HID report header and LED indexes were discovered by observing/reverse-engineering USB traffic, not from a public spec.
 - Only works with SignalRGB running on Windows.
-
----
-
-## 🔐 Repository Best Practices
-
-- Keep `README.md`, `README.en.md`, and `LICENSE` up to date.
-- Do not publish credentials, tokens, or sensitive data.
-- Use branches and pull requests for relevant changes.
-- Enable Dependabot alerts, secret scanning, push protection, and code scanning on GitHub when the repository is published.
-- Use Git LFS if large images or assets become part of the project history.
 
 ---
 
