@@ -1,8 +1,8 @@
-# 🚀 SignalRGB Redragon Ashe K626 Plugin
+# 🎹 SignalRGB Redragon Ashe K626 Plugin
 
 <p align="center">
-  <a href="https://github.com/lucas-h-rosa">
-    <img src="https://img.shields.io/badge/GitHub-lucas--h--rosa-181717?style=for-the-badge&logo=github">
+  <a href="https://github.com/lucas-h-rosa/signalrgb-redragon-k626-plugin">
+    <img src="https://img.shields.io/badge/GitHub-signalrgb--redragon--k626--plugin-181717?style=for-the-badge&logo=github">
   </a>
   <a href="https://www.linkedin.com/in/lucas-hochmann-rosa">
     <img src="https://img.shields.io/badge/LinkedIn-Lucas_Hochmann_Rosa-0A66C2?style=for-the-badge&logo=linkedin">
@@ -10,172 +10,203 @@
   <a href="https://signalrgb.com/">
     <img src="https://img.shields.io/badge/SignalRGB-Plugin-ff6b00?style=for-the-badge">
   </a>
-  <a href="#-license">
-    <img src="https://img.shields.io/badge/License-MIT-2ea44f?style=for-the-badge">
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/Licença-MIT-2ea44f?style=for-the-badge">
   </a>
 </p>
 
-<p align="center">
-  <a href="README.pt-BR.md">Português (Brasil)</a>
-</p>
+<p align="center">🇧🇷 Português · <a href="README.en.md">🇺🇸 English</a></p>
 
-> I developed this plugin to add SignalRGB support for the **Redragon Ashe RGB K626-KB-B PT-BROWN ABNT2 keyboard**, with a physical LED map built specifically for the Brazilian layout. This project belongs to **Lucas Hochmann Rosa**, is open to community improvements, and is distributed under the MIT license with author attribution.
+> Plugin para o SignalRGB reconhecer e controlar o teclado **Redragon Ashe RGB K626-KB-B PT-BROWN ABNT2**, com mapeamento físico de LEDs feito manualmente para o layout brasileiro. Projeto aberto a melhorias da comunidade, distribuído sob licença MIT com atribuição ao autor.
 
 ---
 
-## 📌 Overview
+## 📌 Visão Geral
 
-The **signalrgb-redragon-k626-plugin** allows SignalRGB to recognize and control the **Redragon Ashe K626 ABNT2** mechanical keyboard using the Sinowealth base protocol and a fixed 79-LED layout mapped manually.
-
----
-
-## 🧠 Features
-
-- Device identification by VID/PID (`0x258A` / `0x0049`).
-- HID endpoint validation through interface `1`.
-- Physical ABNT2 mapping with 79 controllable LEDs.
-- 18 x 5 visual layout on the SignalRGB canvas.
-- **Canvas** mode to use the active SignalRGB effect.
-- **Forced** mode to apply a fixed color to the keyboard.
-- Configurable shutdown/suspend color.
-- Author, documentation, and device image metadata.
-- Ignores Fn secondary functions such as PrtSc, ScrLk, and Pause because they do not have dedicated LEDs in this mapping.
+O **signalrgb-redragon-k626-plugin** é um plugin de dispositivo para o [SignalRGB](https://signalrgb.com/) que identifica o teclado pelo VID/PID, valida o endpoint HID correto e envia os pacotes de cor no protocolo compatível com Sinowealth usado por este modelo - usando um mapa fixo de 79 LEDs mapeados fisicamente, tecla por tecla, no layout ABNT2.
 
 ---
 
-## 🏗️ Architecture
+## ✨ Funcionalidades
+
+- Identificação do dispositivo por VID/PID (`0x258A` / `0x0049`).
+- Validação do endpoint HID pela interface `1`.
+- Mapeamento físico ABNT2 com 79 LEDs controláveis.
+- Layout visual de 18 x 5 pontos no canvas do SignalRGB.
+- Modo **Canvas** para usar o efeito ativo do SignalRGB.
+- Modo **Forced** para aplicar uma cor fixa ao teclado.
+- Cor configurável para desligamento/suspensão do sistema.
+- Ignora funções secundárias de Fn (PrtSc, ScrLk, Pause) por não terem LEDs dedicados neste mapeamento.
+
+---
+
+## 🧭 Sumário
+
+- [Arquitetura](#-arquitetura)
+- [Tecnologias](#-tecnologias)
+- [Regras de construção do projeto](#-regras-de-construção-do-projeto)
+- [Requisitos](#-requisitos)
+- [Instalação](#-instalação)
+- [Uso](#-uso)
+- [Detalhes do Dispositivo](#-detalhes-do-dispositivo)
+- [Imagem do Dispositivo](#-imagem-do-dispositivo)
+- [Validação Local](#-validação-local)
+- [Limitações conhecidas](#-limitações-conhecidas)
+- [Boas práticas do repositório](#-boas-práticas-do-repositório)
+- [Avisos](#-avisos)
+- [Autor](#-autor)
+- [Licença](#-licença)
+
+---
+
+## 🏗️ Arquitetura
 
 ```text
 signalrgb-redragon-k626-plugin/
-│
-├── Redragon_Ashe_K626.js       # SignalRGB plugin for the Redragon Ashe K626 ABNT2
+├── Redragon_Ashe_K626.js       # Plugin SignalRGB do Redragon Ashe K626 ABNT2 (arquivo unico)
 ├── assets/
-│   ├── .gitkeep                # Keeps the assets directory versioned
-│   └── Redragon-Ashe-K626.png  # Keyboard image for repository documentation
-├── README.md                   # Main documentation in English
-├── README.pt-BR.md             # Brazilian Portuguese documentation
-└── LICENSE                     # MIT License
+│   └── Redragon-Ashe-K626.png  # Imagem do teclado para documentação/repositório
+├── README.md                    # Este arquivo (português)
+├── README.en.md                 # Documentação em inglês
+└── LICENSE                      # Licença MIT
 ```
 
-### Organization
-
-- **Redragon_Ashe_K626.js**: device identification, configurable parameters, LED mapping, and RGB packet delivery.
-- **assets/**: visual assets used by the project.
-- **LICENSE**: terms for use, modification, and distribution under MIT.
+O SignalRGB carrega um plugin de dispositivo como um único arquivo `.js` lido direto da pasta de plugins - por isso `Redragon_Ashe_K626.js` concentra identificação do dispositivo, parâmetros configuráveis, mapeamento de LEDs e envio dos pacotes RGB num arquivo só, em vez de dividido em módulos.
 
 ---
 
-## 🛠️ Technologies
+## 🧰 Tecnologias
 
-- JavaScript ES Modules
+- JavaScript (ES Modules)
 - SignalRGB Plugin API
-- HID reports through `device.send_report`
-- Sinowealth base protocol
+- HID report via `device.send_report`
+- Protocolo base Sinowealth
 - Redragon Ashe RGB K626-KB-B PT-BROWN ABNT2
 
 ---
 
-## ⚙️ Requirements
+## 📐 Regras de construção do projeto
 
-- Windows with SignalRGB installed.
-- **Redragon Ashe RGB K626-KB-B PT-BROWN ABNT2** keyboard.
-- Access to the local SignalRGB plugins directory.
-
-> This plugin was developed and mapped for the K626 ABNT2. Other models, revisions, or layouts may require changes to the VID/PID, endpoint, physical LED indexes, or visual layout.
+- Identificadores, textos de UI (labels/descriptions dos parâmetros) e nomes de função ficam em inglês, seguindo a API do SignalRGB.
+- Comentários no código ficam em português, reservados para decisões não óbvias - o "porquê", não o "o quê" (ex.: por que o payload é preenchido com preto antes de escrever os LEDs, de onde vêm os índices físicos do mapeamento).
+- O plugin é um arquivo único por exigência do SignalRGB - não é dividido em módulos.
+- Nenhuma credencial ou dado sensível é versionado.
 
 ---
 
-## 🔧 Installation
+## ⚙️ Requisitos
 
-Copy the plugin file:
+- Windows com [SignalRGB](https://signalrgb.com/) instalado.
+- Teclado **Redragon Ashe RGB K626-KB-B PT-BROWN ABNT2**.
+- Acesso à pasta local de plugins do SignalRGB.
+
+> Este plugin foi desenvolvido e mapeado especificamente para o K626 ABNT2. Outros modelos, revisões ou layouts podem exigir alteração do VID/PID, endpoint, índices físicos dos LEDs ou layout visual.
+
+---
+
+## 🔧 Instalação
+
+Copie o arquivo do plugin:
 
 ```txt
 Redragon_Ashe_K626.js
 ```
 
-to the local SignalRGB plugins directory:
+para a pasta local de plugins do SignalRGB:
 
 ```txt
-C:\Users\YOUR_USER\Documents\WhirlwindFX\Plugins
+C:\Users\SEU_USUARIO\Documents\WhirlwindFX\Plugins
 ```
 
-Then fully close SignalRGB from the Windows system tray and open it again.
+Depois feche o SignalRGB completamente pela bandeja do Windows e abra novamente.
 
 ---
 
-## ▶️ Usage
+## ▶️ Uso
 
-In SignalRGB, select the device recognized as **Redragon Ashe K626 ABNT2** and configure the available parameters:
+No SignalRGB, selecione o dispositivo reconhecido como **Redragon Ashe K626 ABNT2** e configure os parâmetros disponíveis:
 
-| Parameter | Description |
-| --------- | ----------- |
-| `Lighting Mode` | Switches between the SignalRGB canvas effect and a fixed color |
-| `Forced Color` | Color applied when `Forced` mode is enabled |
-| `Shutdown Color` | Color sent to the keyboard during shutdown or suspend |
+| Parâmetro | Descrição |
+| --------- | --------- |
+| `Lighting Mode` | Alterna entre o efeito do canvas do SignalRGB e uma cor fixa |
+| `Forced Color` | Cor aplicada quando o modo `Forced` está ativo |
+| `Shutdown Color` | Cor enviada ao teclado durante desligamento ou suspensão |
 
 ---
 
-## 🧩 Device Details
+## 🧩 Detalhes do Dispositivo
 
-| Field | Value |
+| Campo | Valor |
 | ----- | ----- |
-| Model | Redragon Ashe RGB K626-KB-B PT-BROWN |
-| Physical layout | ABNT2 |
-| Mapped LEDs | 79 |
+| Modelo | Redragon Ashe RGB K626-KB-B PT-BROWN |
+| Layout físico | ABNT2 |
+| LEDs mapeados | 79 |
 | VID | `0x258A` |
 | PID | `0x0049` |
-| Validated interface | `1` |
-| Base protocol | Sinowealth |
-| Canvas size | `18 x 5` |
+| Interface validada | `1` |
+| Protocolo base | Sinowealth |
+| Tamanho no canvas | `18 x 5` |
 
 ---
 
-## 🖼️ Device Image
+## 🖼️ Imagem do Dispositivo
 
-The repository keeps the keyboard image at `assets/Redragon-Ashe-K626.png` for documentation and project organization.
-
-The plugin uses the GitHub Raw URL directly so SignalRGB receives the PNG with the expected transparency and formatting:
+O repositório mantém a imagem do teclado em `assets/Redragon-Ashe-K626.png` para documentação e organização visual do projeto. O plugin usa diretamente a URL GitHub Raw para que o SignalRGB receba o PNG com a transparência e a formatação esperadas:
 
 ```js
-const DEVICE_IMAGE_URL = "https://raw.githubusercontent.com/lucas-h-rosa/signalrgb-redragon-k626-plugin/main/assets/Redragon-Ashe-K626.png";
+const DEVICE_IMAGE_URL = "https://raw.githubusercontent.com/lucas-hochmann-rosa/signalrgb-redragon-k626-plugin/main/assets/Redragon-Ashe-K626.png";
 ```
 
 ---
 
-## 🧪 Local Validation
+## 🧪 Validação Local
 
-After installing the file, restart SignalRGB and confirm:
+Após instalar o arquivo, reinicie o SignalRGB e confirme:
 
-- The keyboard appears as **Redragon Ashe K626 ABNT2**.
-- **Canvas** mode follows the active SignalRGB effect.
-- **Forced** mode applies the selected color to all mapped keys.
-- The ABNT2 Enter key appears visually across two rows but uses only one physical LED.
-- Keys without dedicated LEDs do not appear as independent LEDs.
-
----
-
-## 🔐 Repository Best Practices
-
-- Keep `README.md`, `README.pt-BR.md`, and `LICENSE` up to date.
-- Do not publish credentials, tokens, or sensitive data.
-- Use branches and pull requests for relevant changes.
-- Enable Dependabot alerts, secret scanning, push protection, and code scanning on GitHub when the repository is published.
-- Use Git LFS if large images or assets become part of the project history.
+- O teclado aparece como **Redragon Ashe K626 ABNT2**.
+- O modo **Canvas** acompanha o efeito ativo do SignalRGB.
+- O modo **Forced** aplica a cor escolhida em todas as teclas mapeadas.
+- A tecla Enter ABNT2 aparece visualmente em duas linhas, mas usa apenas um LED físico.
+- As teclas sem LED dedicado não aparecem como LEDs independentes.
 
 ---
 
-## 📄 License
+## 🚧 Limitações conhecidas
 
-Licensed under MIT. You may use, modify, and distribute this project while keeping the copyright notice and crediting **Lucas Hochmann Rosa**.
-
-This is an independent community plugin. SignalRGB and Redragon trademarks belong to their respective owners.
+- Mapeamento físico validado apenas para o **Redragon Ashe RGB K626-KB-B PT-BROWN ABNT2** - outras variantes/layouts do K626 podem ter LEDs em posições diferentes.
+- Sem documentação oficial do protocolo Sinowealth: o cabeçalho do relatório HID e os índices de LED foram descobertos por observação/engenharia reversa do tráfego USB, não por especificação pública.
+- Funciona apenas com o SignalRGB rodando no Windows.
 
 ---
 
-## 👨‍💻 Author
+## 🔐 Boas Práticas do Repositório
 
-**Lucas Hochmann Rosa** — Full Stack Developer
+- Manter `README.md`, `README.en.md` e `LICENSE` sempre atualizados.
+- Não publicar arquivos com credenciais, tokens ou dados sensíveis.
+- Usar branches e pull requests para alterações relevantes.
+- Habilitar Dependabot alerts, secret scanning, proteção de push e code scanning no GitHub quando o repositório estiver publicado.
+- Usar Git LFS caso imagens ou assets grandes passem a fazer parte do histórico do projeto.
 
-- GitHub: https://github.com/lucas-h-rosa
-- LinkedIn: https://www.linkedin.com/in/lucas-hochmann-rosa-456bb7339/
-- License: MIT (credit the author when using or deriving this project)
+---
+
+## ⚠️ Avisos
+
+Este é um plugin independente da comunidade, desenvolvido por engenharia reversa do protocolo HID do teclado. Não é afiliado, endossado ou certificado pela Redragon nem pela WhirlwindFX/SignalRGB. As marcas SignalRGB e Redragon pertencem aos seus respectivos proprietários. Use por sua conta e risco.
+
+---
+
+## 👨‍💻 Autor
+
+**Lucas Hochmann Rosa**
+
+- Repositório: <https://github.com/lucas-h-rosa/signalrgb-redragon-k626-plugin>
+- GitHub: <https://github.com/lucas-h-rosa>
+- LinkedIn: <https://www.linkedin.com/in/lucas-hochmann-rosa>
+
+---
+
+## 📄 Licença
+
+Licenciado sob MIT. Sinta-se livre para usar, modificar e distribuir, mantendo o aviso de copyright e atribuindo crédito a **Lucas Hochmann Rosa**.
+
+---
