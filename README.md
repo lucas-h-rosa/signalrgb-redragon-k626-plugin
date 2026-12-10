@@ -191,6 +191,7 @@ Este é um plugin independente da comunidade, desenvolvido por engenharia revers
 - Repositório: <https://github.com/lucas-h-rosa/signalrgb-redragon-k626-plugin>
 - GitHub: <https://github.com/lucas-h-rosa>
 - LinkedIn: <https://www.linkedin.com/in/lucas-hochmann-rosa>
+- E-mail: contato.lucashrosa@gmail.com
 
 ---
 
