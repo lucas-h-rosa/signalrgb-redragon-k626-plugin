@@ -42,18 +42,18 @@ O **signalrgb-redragon-k626-plugin** é um plugin de dispositivo para o [SignalR
 
 ## 🧭 Sumário
 
-- [Arquitetura](#-arquitetura)
+- [Arquitetura](#️-arquitetura)
 - [Tecnologias](#-tecnologias)
 - [Regras de construção do projeto](#-regras-de-construção-do-projeto)
-- [Requisitos](#-requisitos)
+- [Requisitos](#️-requisitos)
 - [Instalação](#-instalação)
-- [Uso](#-uso)
+- [Execução](#️-execução)
 - [Detalhes do Dispositivo](#-detalhes-do-dispositivo)
-- [Imagem do Dispositivo](#-imagem-do-dispositivo)
+- [Imagem do Dispositivo](#️-imagem-do-dispositivo)
 - [Validação Local](#-validação-local)
 - [Limitações conhecidas](#-limitações-conhecidas)
-- [Avisos](#-avisos)
-- [Autor](#-autor)
+- [Avisos](#️-avisos)
+- [Autor](#‍-autor)
 - [Licença](#-licença)
 
 ---
@@ -121,7 +121,7 @@ Depois feche o SignalRGB completamente pela bandeja do Windows e abra novamente.
 
 ---
 
-## ▶️ Uso
+## ▶️ Execução
 
 No SignalRGB, selecione o dispositivo reconhecido como **Redragon Ashe K626 ABNT2** e configure os parâmetros disponíveis:
 
@@ -153,7 +153,7 @@ No SignalRGB, selecione o dispositivo reconhecido como **Redragon Ashe K626 ABNT
 O repositório mantém a imagem do teclado em `assets/Redragon-Ashe-K626.png` para documentação e organização visual do projeto. O plugin usa diretamente a URL GitHub Raw para que o SignalRGB receba o PNG com a transparência e a formatação esperadas:
 
 ```js
-const DEVICE_IMAGE_URL = "https://raw.githubusercontent.com/lucas-hochmann-rosa/signalrgb-redragon-k626-plugin/main/assets/Redragon-Ashe-K626.png";
+const DEVICE_IMAGE_URL = "https://raw.githubusercontent.com/lucas-h-rosa/signalrgb-redragon-k626-plugin/main/assets/Redragon-Ashe-K626.png";
 ```
 
 ---

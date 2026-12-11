@@ -42,18 +42,18 @@
 
 ## 🧭 Table of Contents
 
-- [Architecture](#-architecture)
+- [Architecture](#️-architecture)
 - [Tech Stack](#-tech-stack)
 - [Project Ground Rules](#-project-ground-rules)
-- [Requirements](#-requirements)
+- [Requirements](#️-requirements)
 - [Installation](#-installation)
-- [Usage](#-usage)
+- [Usage](#️-usage)
 - [Device Details](#-device-details)
-- [Device Image](#-device-image)
+- [Device Image](#️-device-image)
 - [Local Validation](#-local-validation)
 - [Known Limitations](#-known-limitations)
-- [Disclaimer](#-disclaimer)
-- [Author](#-author)
+- [Disclaimer](#️-disclaimer)
+- [Author](#‍-author)
 - [License](#-license)
 
 ---
@@ -153,7 +153,7 @@ In SignalRGB, select the device recognized as **Redragon Ashe K626 ABNT2** and c
 The repository keeps the keyboard image at `assets/Redragon-Ashe-K626.png` for documentation and project organization. The plugin uses the GitHub Raw URL directly so SignalRGB receives the PNG with the expected transparency and formatting:
 
 ```js
-const DEVICE_IMAGE_URL = "https://raw.githubusercontent.com/lucas-hochmann-rosa/signalrgb-redragon-k626-plugin/main/assets/Redragon-Ashe-K626.png";
+const DEVICE_IMAGE_URL = "https://raw.githubusercontent.com/lucas-h-rosa/signalrgb-redragon-k626-plugin/main/assets/Redragon-Ashe-K626.png";
 ```
 
 ---
