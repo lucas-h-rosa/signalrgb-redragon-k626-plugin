@@ -31,7 +31,7 @@ const DOCUMENTATION_URL = "https://github.com/lucas-h-rosa/signalrgb-redragon-k6
 const DEVICE_NAME = "Redragon Ashe K626 ABNT2";
 // URL "raw" do GitHub: o SignalRGB busca a imagem direto por HTTP, entao
 // precisa apontar pro conteudo bruto do PNG (nao para a pagina do repositorio).
-const DEVICE_IMAGE_URL = "https://raw.githubusercontent.com/lucas-hochmann-rosa/signalrgb-redragon-k626-plugin/main/assets/Redragon-Ashe-K626.png";
+const DEVICE_IMAGE_URL = "https://raw.githubusercontent.com/lucas-h-rosa/signalrgb-redragon-k626-plugin/main/assets/Redragon-Ashe-K626.png";
 
 const VENDOR_ID = 0x258a;
 const PRODUCT_ID = 0x0049;
