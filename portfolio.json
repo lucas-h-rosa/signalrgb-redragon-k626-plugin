@@ -1,0 +1,17 @@
+{
+  "$schema": "https://raw.githubusercontent.com/lucas-h-rosa/portfolio-web/main/docs/portfolio.schema.json",
+  "name": "SignalRGB — Redragon K626",
+  "group": "Robótica e IoT",
+  "tagline": "Plugin JavaScript que integra o teclado Redragon Ashe K626 ABNT2 ao SignalRGB.",
+  "problem": "Mapear a disposição física das teclas e controlar a iluminação por software.",
+  "solution": "Mapeamento de 79 LEDs e envio de relatórios HID, a partir da observação do tráfego USB.",
+  "detail": "Modos Canvas e cor fixa. Compatibilidade documentada para o modelo ABNT2 específico.",
+  "stack": [
+    "JavaScript",
+    "USB HID",
+    "SignalRGB"
+  ],
+  "order": 6,
+  "image": "docs/cover.webp",
+  "imageAlt": "Teclado Redragon Ashe K626 usado no projeto de integração com o SignalRGB."
+}
